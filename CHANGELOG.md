@@ -1,3 +1,12 @@
+## [2.41.2] - 2026-12-06
+
+### Changed
+- **Node.js 20 → 24 across every build image.** `Dockerfile.openldap`,
+  `Dockerfile.openldap-builder`, and `Dockerfile.test-runner` move to
+  `node:24-alpine` (Node 20 left maintenance in April 2026; 24 "Krypton" is
+  the current maintenance LTS), and `install.sh` now installs `NODE_MAJOR=24`.
+  Verified end-to-end: `test-integration.sh` green on the rebuilt image.
+
 ## [2.41.1] - 2026-09-17
 
 ### Fixed
