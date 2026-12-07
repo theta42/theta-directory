@@ -16,7 +16,7 @@
 # See Dockerfile.openldap's own "OpenLDAP from source" comment for *why*
 # from-source at all (the nestgroup overlay, ITS#10161) and the LMDB format
 # note (master's 1.0.0 vs 2.6.x's 0.9.x).
-FROM node:20-alpine AS build
+FROM node:24-alpine AS build
 
 # groff is not optional despite producing nothing we ship: the build descends
 # into doc/man unconditionally and its Makefile calls soelim, which groff

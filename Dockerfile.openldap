@@ -28,7 +28,7 @@ ARG GIT_COMMIT=""
 # Dockerfile.openldap-builder (see that file), then update this default (or
 # pass --build-arg OPENLDAP_COMMIT=<new commit> here).
 ARG OPENLDAP_COMMIT=350e9eb38b2270c2bad97c61ee02e85fb8f3196d
-FROM node:20-alpine AS gitinfo
+FROM node:24-alpine AS gitinfo
 ARG GIT_COMMIT
 WORKDIR /repo
 COPY .git ./.git
@@ -61,7 +61,7 @@ RUN if [ -n "$GIT_COMMIT" ]; then \
 # nestgroup ships in a release.
 FROM ghcr.io/theta42/openldap-nestgroup:${OPENLDAP_COMMIT} AS ldapbuild
 
-FROM node:20-alpine
+FROM node:24-alpine
 
 # Runtime libraries the from-source slapd links against, plus the app's own
 # deps. No openldap* packages here: everything LDAP comes from /opt/openldap.
