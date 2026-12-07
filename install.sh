@@ -35,7 +35,7 @@ export DEBIAN_FRONTEND=noninteractive
 REPO_URL="${REPO_URL:-https://github.com/theta42/sso-manager-node.git}"
 REPO_DIR="${REPO_DIR:-/opt/theta42/sso-manager}"
 BRANCH="${BRANCH:-master}"
-NODE_MAJOR=22
+NODE_MAJOR=24
 SECRETS_FILE="${SECRETS_FILE:-/etc/sso-manager/secrets.js}"
 
 LDAP_BASE_DN="${LDAP_BASE_DN:-dc=example,dc=com}"

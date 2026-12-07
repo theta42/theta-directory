@@ -351,7 +351,7 @@ OAuth clients live in SSO Redis and are preserved by the volume.
 
 ## Method 2: Bare metal (Debian/Ubuntu)
 
-`install.sh` is an idempotent installer: it installs Node.js 22.x and Redis,
+`install.sh` is an idempotent installer: it installs Node.js 24.x and Redis,
 force-syncs the repo to `/opt/theta42/sso-manager`, and symlinks the systemd
 config from the repo. Re-run it to update — it prints the version you're
 updating from and to (or "Already up to date" if there's nothing new).
@@ -401,7 +401,7 @@ curl http://localhost:3001/health    # -> {"status":"ok"}
 
 ### What `install.sh` does
 
-1. Installs Node.js 22.x (NodeSource) and Redis.
+1. Installs Node.js 24.x (NodeSource) and Redis.
 2. Clones/updates the repo at `/opt/theta42/sso-manager`.
 3. **First run only:** installs OpenLDAP (`slapd`) with `pw-sha2`, `ppolicy`,
    `memberof`, `refint` modules + overlays; the custom `theta42Person` schema
